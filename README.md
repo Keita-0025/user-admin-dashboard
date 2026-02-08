@@ -15,19 +15,20 @@ JSONPlaceholder APIを利用して、ユーザーの一覧表示・詳細閲覧�
 
 ```
 src/
-├── domain/          # ドメインモデル（型定義）
-├── application/     # ユースケース（カスタムフック）
-├── infrastructure/  # 外部API通信
-├── presentation/    # UI層
-│   ├── auth/        # 認証
-│   ├── home/        # ホーム
-│   ├── user/        # ユーザー管理
-│   ├── setting/     # 設定
-│   ├── error/       # エラーページ
-│   ├── layout/      # レイアウト
-│   ├── shared/      # 共通コンポーネント・フック
-│   └── router/      # ルーティング
-└── theme/           # テーマ設定
+├── domain/
+│   ├── models/      # Entity / ValueObject
+│   ├── services/    # ドメインサービス（必要な時だけ）
+│   └── errors/      # ドメインエラー
+├── features/
+│   └── todo/
+│       ├── ui/      # Reactコンポーネント
+│       ├── store/   # state（zustand等） / hooks
+│       ├── api/     # fetch関数
+│       └── mappers/ # API ⇄ Domain 変換
+├── shared/
+│   ├── lib/         # utils, fetcher, dateなど
+│   └── ui/          # 共通UIコンポーネント
+└── main.tsx
 ```
 
 ## セットアップ
