@@ -1,9 +1,29 @@
-import { memo } from "react";
+import { memo, useState, useCallback, type ChangeEvent } from "react";
 import { Card, Heading, Stack } from "@chakra-ui/react";
 import { PrimaryButton } from "../../../shared/components/PrimaryButton";
 import { PrimaryInput } from "../../../shared/components/PrimaryInput";
 
-export const LoginForm = memo(() => {
+type LoginFormProps = {
+  onSubmit: (id: string, email: string) => void;
+  isLoading: boolean;
+};
+
+export const LoginForm = memo(({ onSubmit, isLoading }: LoginFormProps) => {
+  const [id, setId] = useState("");
+  const [email, setEmail] = useState("");
+
+  const handleIdChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    setId(e.target.value);
+  }, []);
+
+  const handleEmailChange = useCallback((e: ChangeEvent<HTMLInputElement>) => {
+    setEmail(e.target.value);
+  }, []);
+
+  const handleSubmit = useCallback(() => {
+    onSubmit(id, email);
+  }, [id, email, onSubmit]);
+
   return (
     <Card.Root w="sm" p={6} boxShadow="md">
       <Card.Header>
@@ -13,9 +33,24 @@ export const LoginForm = memo(() => {
       </Card.Header>
       <Card.Body>
         <Stack gap={4}>
-          <PrimaryInput placeholder="ユーザーID" />
-          <PrimaryInput placeholder="メールアドレス" type="email" />
-          <PrimaryButton colorPalette="teal">ログイン</PrimaryButton>
+          <PrimaryInput
+            placeholder="ユーザーID"
+            value={id}
+            onChange={handleIdChange}
+          />
+          <PrimaryInput
+            placeholder="メールアドレス"
+            type="email"
+            value={email}
+            onChange={handleEmailChange}
+          />
+          <PrimaryButton
+            colorPalette="teal"
+            onClick={handleSubmit}
+            disabled={isLoading}
+          >
+            ログイン
+          </PrimaryButton>
         </Stack>
       </Card.Body>
     </Card.Root>
