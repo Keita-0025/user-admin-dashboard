@@ -3,11 +3,7 @@ import { Link as RouterLink, useLocation } from "react-router-dom";
 import { Box, Flex, Link, useDisclosure } from "@chakra-ui/react";
 import { HamburgerButton } from "./HamburgerButton";
 import { NavDrawer } from "./NavDrawer";
-
-const navLinks = [
-  { to: "/home/user-management", label: "ユーザーページ" },
-  { to: "/home/setting", label: "設定ページ" },
-];
+import { navLinks } from "../config/navLinks";
 
 export const Header = memo(() => {
   const { open: drawerOpen, onOpen, onClose, setOpen } = useDisclosure();
