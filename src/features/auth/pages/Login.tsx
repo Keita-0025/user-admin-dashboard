@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { Card, Flex, Heading, Stack } from "@chakra-ui/react";
-import { PrimaryButton } from "../components/atoms/PrimaryButton";
-import { PrimaryInput } from "../components/atoms/PrimaryInput";
+import { PrimaryButton } from "../../../shared/components/PrimaryButton";
+import { PrimaryInput } from "../../../shared/components/PrimaryInput";
 
 export const Login = memo(() => {
   return (
@@ -12,11 +12,10 @@ export const Login = memo(() => {
             ユーザー管理アプリ
           </Heading>
         </Card.Header>
-
         <Card.Body>
           <Stack gap={4}>
             <PrimaryInput placeholder="ユーザーID" />
-            <PrimaryInput placeholder="パスワード" type="password" />
+            <PrimaryInput placeholder="メールアドレス" type="email" />
             <PrimaryButton colorPalette="teal">ログイン</PrimaryButton>
           </Stack>
         </Card.Body>

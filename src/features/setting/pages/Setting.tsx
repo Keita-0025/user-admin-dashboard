@@ -7,4 +7,3 @@ export const Setting = memo(() => {
         </div>
     );
 });
-
