@@ -48,6 +48,8 @@ export const LoginForm = memo(({ onSubmit, isLoading }: LoginFormProps) => {
             colorPalette="teal"
             onClick={handleSubmit}
             disabled={isLoading}
+            loading={isLoading}
+            loadingText="ログイン中"
           >
             ログイン
           </PrimaryButton>
