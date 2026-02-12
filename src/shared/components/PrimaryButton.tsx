@@ -8,6 +8,8 @@ type PrimaryButtonProps = {
   onClick?: () => void;
   w?: ButtonProps["w"];
   disabled?: boolean;
+  loading?: boolean;
+  loadingText?: string;
 } & Omit<ButtonProps, "children" | "colorPalette" | "size">;
 
 export const PrimaryButton = memo(
@@ -18,6 +20,8 @@ export const PrimaryButton = memo(
     onClick,
     w = "full",
     disabled = false,
+    loading = false,
+    loadingText,
     ...rest
   }: PrimaryButtonProps) => {
     return (
@@ -27,6 +31,8 @@ export const PrimaryButton = memo(
         w={w}
         onClick={onClick}
         disabled={disabled}
+        loading={loading}
+        loadingText={loadingText}
         {...rest}
       >
         {children}
