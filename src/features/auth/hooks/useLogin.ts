@@ -13,14 +13,35 @@ export const useLogin = (
 
   const login = useCallback(
     async (id: string, email: string): Promise<boolean> => {
-      const numId = parseInt(id, 10);
-      if (isNaN(numId)) {
-        setError("ユーザーIDは数値で入力してください");
+      setIsLoading(true);
+      setError(null);
+
+      if (!id.trim() && !email.trim()) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        setIsLoading(false);
+        setError("ユーザーIDとメールアドレスを入力してください");
+        return false;
+      }
+      if (!id.trim()) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        setIsLoading(false);
+        setError("ユーザーIDを入力してください");
+        return false;
+      }
+      if (!email.trim()) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        setIsLoading(false);
+        setError("メールアドレスを入力してください");
         return false;
       }
 
-      setIsLoading(true);
-      setError(null);
+      const numId = parseInt(id, 10);
+      if (isNaN(numId)) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
+        setIsLoading(false);
+        setError("ユーザーIDは数値で入力してください");
+        return false;
+      }
 
       try {
         const response = await axios.get<JsonPlaceholderUser>(
@@ -31,11 +52,13 @@ export const useLogin = (
         if (user.email.trim().toLowerCase() === email.trim().toLowerCase()) {
           return true;
         } else {
+          await new Promise((resolve) => setTimeout(resolve, 500));
           setIsLoading(false);
           setError("ユーザーIDとメールアドレスが一致しません");
           return false;
         }
       } catch (err) {
+        await new Promise((resolve) => setTimeout(resolve, 500));
         setIsLoading(false);
         if (axios.isAxiosError(err) && err.response?.status === 404) {
           setError("ユーザーが見つかりません");
