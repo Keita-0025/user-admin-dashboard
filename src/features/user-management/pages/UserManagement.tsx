@@ -1,10 +1,15 @@
-import { memo } from "react";
+import { memo, useState } from "react";
 import { Box, Heading, SimpleGrid, Spinner, Text } from "@chakra-ui/react";
+import type { JsonPlaceholderUser } from "../../../shared/types";
 import { useUsers } from "../hooks/useUsers";
 import { UserCard } from "../components/UserCard";
+import { UserDetailModal } from "../components/UserDetailModal";
 
 export const UserManagement = memo(() => {
   const { users, isLoading, error } = useUsers();
+  const [selectedUser, setSelectedUser] = useState<JsonPlaceholderUser | null>(
+    null
+  );
 
   if (isLoading) {
     return (
@@ -29,9 +34,18 @@ export const UserManagement = memo(() => {
       </Heading>
       <SimpleGrid columns={{ base: 1, md: 2, lg: 3 }} gap={6}>
         {users.map((user) => (
-          <UserCard key={user.id} user={user} />
+          <UserCard
+            key={user.id}
+            user={user}
+            onClick={() => setSelectedUser(user)}
+          />
         ))}
       </SimpleGrid>
+      <UserDetailModal
+        user={selectedUser}
+        isOpen={selectedUser !== null}
+        onClose={() => setSelectedUser(null)}
+      />
     </Box>
   );
 });

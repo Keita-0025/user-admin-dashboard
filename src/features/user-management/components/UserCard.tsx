@@ -4,11 +4,12 @@ import type { JsonPlaceholderUser } from "../../../shared/types";
 
 type UserCardProps = {
   user: JsonPlaceholderUser;
+  onClick: () => void;
 };
 
-export const UserCard = memo(({ user }: UserCardProps) => {
+export const UserCard = memo(({ user, onClick }: UserCardProps) => {
   return (
-    <Card.Root boxShadow="md">
+    <Card.Root boxShadow="md" cursor="pointer" onClick={onClick}>
       <Card.Header>
         <HStack gap={3}>
           <Avatar.Root size="lg">
