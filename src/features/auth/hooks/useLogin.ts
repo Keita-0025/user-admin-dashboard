@@ -1,10 +1,12 @@
 import { useState, useCallback } from "react";
 import axios from "axios";
 import type { JsonPlaceholderUser, UseLoginReturn } from "../types";
+import { useAuth } from "../../../shared/hooks/useAuth";
 
 export const useLogin = (
   setIsLoading: (loading: boolean) => void
 ): UseLoginReturn => {
+  const { setCurrentUser } = useAuth();
   const [error, setError] = useState<string | null>(null);
 
   const resetError = useCallback(() => {
@@ -50,6 +52,7 @@ export const useLogin = (
         const user = response.data;
 
         if (user.email.trim().toLowerCase() === email.trim().toLowerCase()) {
+          setCurrentUser(user);
           return true;
         } else {
           await new Promise((resolve) => setTimeout(resolve, 500));
@@ -68,7 +71,7 @@ export const useLogin = (
         return false;
       }
     },
-    [setIsLoading]
+    [setIsLoading, setCurrentUser]
   );
 
   return { login, error, resetError };
