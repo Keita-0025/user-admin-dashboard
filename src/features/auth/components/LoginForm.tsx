@@ -25,7 +25,7 @@ export const LoginForm = memo(({ onSubmit, isLoading }: LoginFormProps) => {
   }, [id, email, onSubmit]);
 
   return (
-    <Card.Root w="sm" p={6} boxShadow="md">
+    <Card.Root w="sm" p={6} boxShadow="lg" borderRadius="xl">
       <Card.Header>
         <Heading size="lg" textAlign="center">
           ユーザー管理アプリ

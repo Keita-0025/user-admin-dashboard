@@ -29,14 +29,12 @@ export const UserManagement = memo(() => {
 
   if (error) {
     return (
-      <Box p={6}>
-        <Text color="red.500">{error}</Text>
-      </Box>
+      <Text color="red.500">{error}</Text>
     );
   }
 
   return (
-    <Box p={6}>
+    <Box>
       <Heading size="lg" mb={6}>
         ユーザー一覧
       </Heading>

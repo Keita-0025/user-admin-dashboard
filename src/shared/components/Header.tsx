@@ -18,18 +18,43 @@ export const Header = memo(() => {
   }, [logout, navigate]);
 
   return (
-    <header>
-      <Box as="nav">
+    <>
+      <Box
+        as="header"
+        position="sticky"
+        top={0}
+        zIndex="sticky"
+        css={{
+          backgroundColor: "rgba(255, 255, 255, 0.8)",
+          backdropFilter: "blur(10px)",
+          WebkitBackdropFilter: "blur(10px)",
+        }}
+        boxShadow="sm"
+        px={6}
+        py={3}
+      >
         <Flex justify="space-between" align="center" wrap="wrap" gap={2}>
           {/* ユーザー管理ページ（/homeへ） */}
-          <Link asChild>
+          <Link
+            asChild
+            fontWeight="bold"
+            fontSize="lg"
+            _hover={{ textDecoration: "none" }}
+          >
             <RouterLink to="/home">ユーザー管理ページ</RouterLink>
           </Link>
 
           {/* PC: 横並びナビ */}
           <Flex gap={4} align="center" hideBelow="md">
             {navLinks.map(({ to, label }) => (
-              <Link key={to} asChild>
+              <Link
+                key={to}
+                asChild
+                {...(location.pathname === to && {
+                  fontWeight: "semibold",
+                  colorPalette: "teal",
+                })}
+              >
                 <RouterLink
                   to={to}
                   aria-current={location.pathname === to ? "page" : undefined}
@@ -56,6 +81,6 @@ export const Header = memo(() => {
         links={navLinks}
         onLogout={handleLogout}
       />
-    </header>
+    </>
   );
 });
