@@ -1,4 +1,4 @@
-import { memo, useState } from "react";
+import { memo, useState, useCallback } from "react";
 import { Box, Heading, SimpleGrid, Spinner, Text } from "@chakra-ui/react";
 import type { JsonPlaceholderUser } from "../../../shared/types";
 import { useUsers } from "../hooks/useUsers";
@@ -6,9 +6,17 @@ import { UserCard } from "../components/UserCard";
 import { UserDetailModal } from "../components/UserDetailModal";
 
 export const UserManagement = memo(() => {
-  const { users, isLoading, error } = useUsers();
+  const { users, isLoading, error, updateUser } = useUsers();
   const [selectedUser, setSelectedUser] = useState<JsonPlaceholderUser | null>(
     null
+  );
+
+  const handleUserUpdated = useCallback(
+    (updatedUser: JsonPlaceholderUser) => {
+      updateUser(updatedUser);
+      setSelectedUser(updatedUser);
+    },
+    [updateUser]
   );
 
   if (isLoading) {
@@ -45,6 +53,7 @@ export const UserManagement = memo(() => {
         user={selectedUser}
         isOpen={selectedUser !== null}
         onClose={() => setSelectedUser(null)}
+        onUserUpdated={handleUserUpdated}
       />
     </Box>
   );
