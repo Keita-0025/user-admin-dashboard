@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { Link as RouterLink } from "react-router-dom";
-import { Link, Drawer, Stack } from "@chakra-ui/react";
+import { Button, Link, Drawer, Separator, Stack } from "@chakra-ui/react";
 
 export interface NavLinkItem {
   to: string;
@@ -12,10 +12,11 @@ interface NavDrawerProps {
   onOpenChange: (details: { open: boolean }) => void;
   onClose: () => void;
   links: NavLinkItem[];
+  onLogout: () => void;
 }
 
 export const NavDrawer = memo(
-  ({ open, onOpenChange, onClose, links }: NavDrawerProps) => {
+  ({ open, onOpenChange, onClose, links, onLogout }: NavDrawerProps) => {
     return (
       <Drawer.Root
         open={open}
@@ -39,6 +40,10 @@ export const NavDrawer = memo(
                     </RouterLink>
                   </Link>
                 ))}
+                <Separator />
+                <Button variant="outline" size="sm" onClick={onLogout}>
+                  ログアウト
+                </Button>
               </Stack>
             </Drawer.Body>
           </Drawer.Content>
