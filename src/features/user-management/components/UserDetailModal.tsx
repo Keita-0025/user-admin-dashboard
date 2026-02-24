@@ -11,7 +11,6 @@ import {
 import type { JsonPlaceholderUser } from "../../../shared/types";
 import { useAuth } from "../../../shared/hooks/useAuth";
 import { PrimaryButton } from "../../../shared/components/PrimaryButton";
-import { useUpdateUser } from "../hooks/useUpdateUser";
 import { UserEditForm } from "./UserEditForm";
 
 type UserDetailModalProps = {
@@ -24,7 +23,6 @@ type UserDetailModalProps = {
 export const UserDetailModal = memo(
   ({ user, isOpen, onClose, onUserUpdated }: UserDetailModalProps) => {
     const { currentUser } = useAuth();
-    const { updateUser, isUpdating } = useUpdateUser();
     const [isEditing, setIsEditing] = useState(false);
     const formDataRef = useRef<JsonPlaceholderUser | null>(null);
 
@@ -43,13 +41,10 @@ export const UserDetailModal = memo(
       onClose();
     };
 
-    const handleSave = async () => {
+    const handleSave = () => {
       if (!formDataRef.current) return;
-      const result = await updateUser(formDataRef.current);
-      if (result) {
-        onUserUpdated(result);
-        setIsEditing(false);
-      }
+      onUserUpdated(formDataRef.current);
+      setIsEditing(false);
     };
 
     return (
@@ -117,15 +112,12 @@ export const UserDetailModal = memo(
                       <PrimaryButton
                         colorPalette="gray"
                         onClick={() => setIsEditing(false)}
-                        disabled={isUpdating}
                         w="auto"
                       >
                         キャンセル
                       </PrimaryButton>
                       <PrimaryButton
                         onClick={handleSave}
-                        loading={isUpdating}
-                        loadingText="保存中..."
                         w="auto"
                       >
                         保存
