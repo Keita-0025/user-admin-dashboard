@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import axios from "axios";
 import type { JsonPlaceholderUser } from "../../../shared/types";
 
@@ -36,5 +36,11 @@ export const useUsers = () => {
     };
   }, []);
 
-  return { users, isLoading, error };
+  const updateUser = useCallback((updatedUser: JsonPlaceholderUser) => {
+    setUsers((prev) =>
+      prev.map((u) => (u.id === updatedUser.id ? updatedUser : u))
+    );
+  }, []);
+
+  return { users, isLoading, error, updateUser };
 };
