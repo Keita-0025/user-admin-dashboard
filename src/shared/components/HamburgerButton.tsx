@@ -15,6 +15,7 @@ export const HamburgerButton = memo(({ onClick }: HamburgerButtonProps) => {
   return (
     <IconButton
       aria-label="メニューを開く"
+      variant="ghost"
       hideFrom="md"
       onClick={onClick}
     >

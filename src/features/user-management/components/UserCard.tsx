@@ -9,7 +9,13 @@ type UserCardProps = {
 
 export const UserCard = memo(({ user, onClick }: UserCardProps) => {
   return (
-    <Card.Root boxShadow="md" cursor="pointer" onClick={onClick}>
+    <Card.Root
+      boxShadow="md"
+      cursor="pointer"
+      transition="all 0.2s"
+      _hover={{ boxShadow: "lg", transform: "translateY(-2px)" }}
+      onClick={onClick}
+    >
       <Card.Header>
         <HStack gap={3}>
           <Avatar.Root size="lg">

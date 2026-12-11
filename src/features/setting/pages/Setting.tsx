@@ -1,9 +1,6 @@
 import { memo } from "react";
+import { Heading } from "@chakra-ui/react";
 
 export const Setting = memo(() => {
-    return (
-        <div>
-            <h1>Setting</h1>
-        </div>
-    );
+  return <Heading size="lg">設定</Heading>;
 });

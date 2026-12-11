@@ -26,6 +26,7 @@ export const PrimaryButton = memo(
   }: PrimaryButtonProps) => {
     return (
       <Button
+        variant="solid"
         colorPalette={colorPalette}
         size={size}
         w={w}

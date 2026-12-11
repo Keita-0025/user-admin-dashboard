@@ -26,7 +26,14 @@ export const Login = memo(() => {
   );
 
   return (
-    <Flex minH="100vh" align="center" justify="center" bg="gray.50">
+    <Flex
+      minH="100vh"
+      align="center"
+      justify="center"
+      bgGradient="to-br"
+      gradientFrom="teal.50"
+      gradientTo="blue.50"
+    >
       <LoginForm onSubmit={handleLogin} isLoading={isLoading} />
       <LoginErrorModal
         isOpen={error !== null}

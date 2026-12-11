@@ -1,14 +1,15 @@
 import { memo } from "react";
 import { Outlet } from "react-router-dom";
+import { Box } from "@chakra-ui/react";
 import { Header } from "./Header";
 
 export const HomeLayout = memo(() => {
   return (
-    <div>
+    <Box bg="gray.50" minH="100vh">
       <Header />
-      <main>
+      <Box as="main" maxW="1200px" mx="auto" px={6} py={8}>
         <Outlet />
-      </main>
-    </div>
+      </Box>
+    </Box>
   );
 });

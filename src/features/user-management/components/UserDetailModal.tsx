@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useCallback, useRef, useState } from "react";
 import {
   Avatar,
   Dialog,
@@ -9,23 +9,50 @@ import {
   Text,
 } from "@chakra-ui/react";
 import type { JsonPlaceholderUser } from "../../../shared/types";
+import { useAuth } from "../../../shared/hooks/useAuth";
+import { PrimaryButton } from "../../../shared/components/PrimaryButton";
+import { UserEditForm } from "./UserEditForm";
 
 type UserDetailModalProps = {
   user: JsonPlaceholderUser | null;
   isOpen: boolean;
   onClose: () => void;
+  onUserUpdated: (user: JsonPlaceholderUser) => void;
 };
 
 export const UserDetailModal = memo(
-  ({ user, isOpen, onClose }: UserDetailModalProps) => {
+  ({ user, isOpen, onClose, onUserUpdated }: UserDetailModalProps) => {
+    const { currentUser } = useAuth();
+    const [isEditing, setIsEditing] = useState(false);
+    const formDataRef = useRef<JsonPlaceholderUser | null>(null);
+
+    const handleFormChange = useCallback((data: JsonPlaceholderUser) => {
+      formDataRef.current = data;
+    }, []);
+
     if (!user) return null;
 
+    const canEdit =
+      currentUser !== null &&
+      (currentUser.id === 1 || currentUser.id === user.id);
+
+    const handleClose = () => {
+      setIsEditing(false);
+      onClose();
+    };
+
+    const handleSave = () => {
+      if (!formDataRef.current) return;
+      onUserUpdated(formDataRef.current);
+      setIsEditing(false);
+    };
+
     return (
-      <Dialog.Root open={isOpen} onOpenChange={(e) => !e.open && onClose()}>
+      <Dialog.Root open={isOpen} onOpenChange={(e) => !e.open && handleClose()}>
         <Portal>
           <Dialog.Backdrop />
           <Dialog.Positioner>
-            <Dialog.Content>
+            <Dialog.Content maxH="85vh">
               <Dialog.Header>
                 <HStack gap={3}>
                   <Avatar.Root size="lg">
@@ -42,35 +69,70 @@ export const UserDetailModal = memo(
                   </Stack>
                 </HStack>
               </Dialog.Header>
-              <Dialog.Body>
-                <Stack gap={4}>
-                  <Stack gap={1}>
-                    <Heading size="sm">連絡先</Heading>
-                    <Text fontSize="sm">Email: {user.email}</Text>
-                    <Text fontSize="sm">Phone: {user.phone}</Text>
-                    <Text fontSize="sm">Website: {user.website}</Text>
+              <Dialog.Body overflowY="auto">
+                {isEditing ? (
+                  <UserEditForm
+                    user={user}
+                    onFormChange={handleFormChange}
+                  />
+                ) : (
+                  <Stack gap={4}>
+                    <Stack gap={1}>
+                      <Heading size="sm">連絡先</Heading>
+                      <Text fontSize="sm">Email: {user.email}</Text>
+                      <Text fontSize="sm">Phone: {user.phone}</Text>
+                      <Text fontSize="sm">Website: {user.website}</Text>
+                    </Stack>
+                    <Stack gap={1}>
+                      <Heading size="sm">住所</Heading>
+                      <Text fontSize="sm">
+                        {user.address.street}, {user.address.suite}
+                      </Text>
+                      <Text fontSize="sm">
+                        {user.address.city} {user.address.zipcode}
+                      </Text>
+                    </Stack>
+                    <Stack gap={1}>
+                      <Heading size="sm">会社</Heading>
+                      <Text fontSize="sm">{user.company.name}</Text>
+                      <Text fontSize="sm" color="gray.600">
+                        {user.company.catchPhrase}
+                      </Text>
+                      <Text fontSize="sm" color="gray.600">
+                        {user.company.bs}
+                      </Text>
+                    </Stack>
                   </Stack>
-                  <Stack gap={1}>
-                    <Heading size="sm">住所</Heading>
-                    <Text fontSize="sm">
-                      {user.address.street}, {user.address.suite}
-                    </Text>
-                    <Text fontSize="sm">
-                      {user.address.city} {user.address.zipcode}
-                    </Text>
-                  </Stack>
-                  <Stack gap={1}>
-                    <Heading size="sm">会社</Heading>
-                    <Text fontSize="sm">{user.company.name}</Text>
-                    <Text fontSize="sm" color="gray.600">
-                      {user.company.catchPhrase}
-                    </Text>
-                    <Text fontSize="sm" color="gray.600">
-                      {user.company.bs}
-                    </Text>
-                  </Stack>
-                </Stack>
+                )}
               </Dialog.Body>
+              {canEdit && (
+                <Dialog.Footer>
+                  {isEditing ? (
+                    <HStack gap={3}>
+                      <PrimaryButton
+                        colorPalette="gray"
+                        onClick={() => setIsEditing(false)}
+                        w="auto"
+                      >
+                        キャンセル
+                      </PrimaryButton>
+                      <PrimaryButton
+                        onClick={handleSave}
+                        w="auto"
+                      >
+                        保存
+                      </PrimaryButton>
+                    </HStack>
+                  ) : (
+                    <PrimaryButton
+                      onClick={() => setIsEditing(true)}
+                      w="auto"
+                    >
+                      編集
+                    </PrimaryButton>
+                  )}
+                </Dialog.Footer>
+              )}
               <Dialog.CloseTrigger />
             </Dialog.Content>
           </Dialog.Positioner>
